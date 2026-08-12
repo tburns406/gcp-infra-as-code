@@ -10,7 +10,27 @@ terraform {
 }
 
 provider "google" {
-  # TODO: reference var.project_id and var.region
+  project = var.project_id
+  region  = var.region
+}
+
+resource "google_storage_bucket" "my_bucket" {
+  name                        = var.bucket_name
+  location                    = "US"
+  uniform_bucket_level_access = true
+
+  versioning {
+    enabled = true
+  }
+
+  lifecycle_rule {
+    condition {
+      age = 30
+    }
+    action {
+      type = "Delete"
+    }
+  }
 }
 
 # TODO: define a google_storage_bucket resource using var.bucket_name

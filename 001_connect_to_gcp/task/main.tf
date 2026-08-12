@@ -5,13 +5,14 @@ terraform {
     google = {
       source = "hashicorp/google"
       # TODO: pin a provider version, e.g. "~> 5.0"
-      version = ""
+      version = "~> 7.43.0"
     }
   }
 }
 
 provider "google" {
-  # TODO: set project (and optionally region/zone)
+  project = "training-project-32-377beb"
+  region  = "us-central1"
 }
 
 # TODO: add a `data "google_project" "this"` block
